@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auro Market | Elite Bot Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@300;500;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <style>
+        :root {
+            --gold: #ffcc00;
+            --dark-bg: #030303;
+            --card-bg: rgba(20, 20, 20, 0.6);
+            --discord: #5865F2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            background-color: var(--dark-bg); 
+            color: white; 
+            font-family: 'Inter', sans-serif; 
+            overflow-x: hidden;
+        }
+
+        /* Hareketli Arka Plan */
+        #bg-canvas {
+            position: fixed; width: 100%; height: 100%; z-index: -1;
+            background: radial-gradient(circle at center, #0a0a0a 0%, #000 100%);
+        }
+
+        /* Navbar */
+        nav {
+            padding: 25px 8%; display: flex; justify-content: space-between; align-items: center;
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+            background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 212, 0, 0.1);
+        }
+
+        .logo { 
+            font-family: 'Syncopate', sans-serif; font-size: 26px; font-weight: 700; 
+            color: var(--gold); letter-spacing: 6px; text-shadow: 0 0 15px rgba(255, 204, 0, 0.4);
+        }
+
+        .btn-discord {
+            background: var(--discord); color: white; padding: 14px 28px; border-radius: 10px;
+            text-decoration: none; font-weight: 800; font-size: 13px; transition: 0.3s;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        .btn-discord:hover { background: #4752c4; transform: scale(1.05); box-shadow: 0 0 20px rgba(88, 101, 242, 0.4); }
+
+        /* Hero */
+        .hero {
+            height: 70vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; padding: 0 10%;
+        }
+
+        .hero h1 { font-family: 'Syncopate', sans-serif; font-size: clamp(2rem, 8vw, 5rem); margin-bottom: 20px; }
+        .hero span { color: var(--gold); display: block; font-size: 0.3em; letter-spacing: 15px; margin-top: 15px; }
+
+        /* Market Alanı */
+        .container { padding: 0 10% 100px 10%; }
+        .grid { 
+            display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;
+            max-width: 1200px; margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.03);
+            padding: 60px 40px; border-radius: 35px; width: 450px;
+            position: relative; transition: 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+            backdrop-filter: blur(15px); text-align: center;
+        }
+
+        .card:hover { 
+            transform: translateY(-20px); border-color: var(--gold);
+            box-shadow: 0 40px 80px rgba(0,0,0,0.9), 0 0 30px rgba(255, 204, 0, 0.15);
+        }
+
+        .card h3 { font-family: 'Syncopate', sans-serif; font-size: 1.5rem; margin-bottom: 25px; letter-spacing: 3px; }
+        .card .price { font-size: 4rem; font-weight: 900; margin-bottom: 5px; }
+        .card .subtitle { color: var(--gold); font-size: 0.9rem; font-weight: 700; margin-bottom: 30px; letter-spacing: 2px; }
+
+        .feature-list { list-style: none; margin-bottom: 40px; }
+        .feature-list li { 
+            color: #ddd; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05); 
+            font-weight: 300; font-size: 1.1rem;
+        }
+        .feature-list li:last-child { border-bottom: none; }
+        .feature-list li::before { content: "✦ "; color: var(--gold); }
+
+        .btn-get {
+            display: block; width: 100%; padding: 20px; background: var(--gold);
+            color: black; font-weight: 900; border-radius: 15px;
+            text-decoration: none; transition: 0.3s; text-transform: uppercase;
+        }
+        .btn-get:hover { letter-spacing: 2px; background: #fff; }
+
+        /* Booster Özel Efekt */
+        .premium-border { border: 2px solid var(--gold) !important; box-shadow: 0 0 20px rgba(255, 204, 0, 0.1); }
+        .badge {
+            position: absolute; top: 25px; left: 50%; transform: translateX(-50%);
+            background: var(--gold); color: black; font-size: 10px; font-weight: 900;
+            padding: 6px 15px; border-radius: 20px;
+        }
+
+        footer { padding: 80px; text-align: center; opacity: 0.3; font-size: 10px; letter-spacing: 5px; }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <nav>
+        <div class="logo">AURO</div>
+        <a href="https://discord.gg/EK5V9wv3j2" class="btn-discord">Discord Adresimiz</a>
+    </nav>
+
+    <section class="hero">
+        <h1 data-aos="fade-up">AURO MARKET<span>LEVEL UP YOUR SERVER</span></h1>
+    </section>
+
+    <div class="container">
+        <div class="grid">
+            
+            <div class="card" data-aos="fade-right">
+                <h3>DAVETÇİ</h3>
+                <div class="price">5</div>
+                <div class="subtitle">INVITE</div>
+                <ul class="feature-list">
+                    <li>Standart Komutlar</li>
+                    <li>Hızlı Kurulum</li>
+                    <li>1 Hafta Aktiflik</li>
+                </ul>
+                <a href="https://discord.gg/EK5V9wv3j2" class="btn-get">HEMEN KAZAN</a>
+            </div>
+
+            <div class="card premium-border" data-aos="fade-left">
+                <div class="badge">EN ÇOK TERCİH EDİLEN</div>
+                <h3>BOOSTER</h3>
+                <div class="price">1</div>
+                <div class="subtitle">BOOST</div>
+                <ul class="feature-list">
+                    <li>Daha Fazla İyi</li>
+                    <li>Daha Çok Özellik</li>
+                    <li>Daha Çok Kaliteli</li>
+                    <li>7/24 Aktif</li>
+                </ul>
+                <a href="https://discord.gg/EK5V9wv3j2" class="btn-get">BOOST BAS VE AL</a>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        AURO MARKET // EST. 2026 // ALL RIGHTS RESERVED
+    </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000 });
+
+        // Arka plan animasyonu (Basit ve şık)
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        const dots = Array(60).fill().map(() => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 2,
+            v: Math.random() * 0.2 + 0.1
+        }));
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = "rgba(255, 204, 0, 0.3)";
+            dots.forEach(d => {
+                ctx.beginPath();
+                ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+                ctx.fill();
+                d.y -= d.v;
+                if (d.y < 0) d.y = height;
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
